@@ -2,7 +2,7 @@
 # Reconstructed from the historical schedule. Run via run_pilot.py.
 runner: evalrun_plus.py
 run_set: pilot_spatial_benchmark_rerun
-output: new_runs
+output: results
 env_lock: ENV.lock
 policy:
   path: HuggingFaceVLA/smolvla_libero

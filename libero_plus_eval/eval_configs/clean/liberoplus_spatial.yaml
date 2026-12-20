@@ -15,7 +15,7 @@ run_set: liberoplus_spatial_clean_stride_1
 # A label for this run. Goes in the log header so you can tell runs apart
 # months later. Not used for seeding — see the note at the bottom.
 
-output: new_runs/clean
+output: results/clean
 # Where episodes are appended. NEVER overwritten. Rerunning the same command
 # resumes: episodes already in this file are skipped. To start clean, change
 # the filename or delete the file — don't rely on the script to reset it.

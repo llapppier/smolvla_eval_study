@@ -1,0 +1,66 @@
+analyze.py — libero_10.jsonl
+  sha256 45a62e8496d76ef0  seed 0  draws 10,000
+
+libero_10: 10 tasks x 50 states x up to 10 repeats = 5000 episodes
+  NVIDIA GeForce RTX 4090 | torch 2.11.0+cu130 | overrides {'n_action_steps': 10, 'num_steps': 10} | horizon 525
+
+-- per task --------------------------------------------------------
+ task  pooled   1 run   Wilson (full pool)    run-to-run (95%)    width
+    0   36.2%   26.0%     32.1-40.5            24.3-48.1         23.8pp
+    1   59.8%   68.0%     55.4-64.0            47.9-71.7         23.7pp
+    2   61.0%   64.0%     56.7-65.2            48.3-73.7         25.4pp
+    3   70.8%   68.0%     66.7-74.6            58.4-83.2         24.7pp
+    4   10.0%   14.0%      7.7-12.9             2.0-18.0         16.0pp
+    5   70.0%   68.0%     65.8-73.9            60.0-80.0         20.1pp
+    6   43.2%   42.0%     38.9-47.6            30.7-55.7         25.1pp
+    7   30.4%   34.0%     26.5-34.6            18.9-41.9         23.0pp
+    8   35.2%   46.0%     31.1-39.5            22.6-47.8         25.3pp
+    9   47.2%   48.0%     42.9-51.6            34.4-60.0         25.6pp
+  pooled: every episode you ran.
+  1 run:  repeat 0 at each state, one rollout per state. This is the
+          number you would have published had you stopped after one pass.
+  Wilson: where the true rate is, given the pooled episodes.
+  Run-to-run: where a single 50-episode run lands when only the seed
+          changes (analytic, rate +/- 1.96 SD). Always wider than Wilson.
+
+-- suite mean ------------------------------------------------------
+  full pool (5000 episodes)   46.38%   Wilson 45.00-47.76
+  standard run (repeat 0)        47.80%   Wilson 43.46-52.18   (sits at the 77th percentile of the range)
+  run-to-run range (analytic)    42.67-50.09   (7.41 pp wide, SD 1.89 pp)
+  extremes over 10,000 draws      40.20-53.80   (descriptive only, grows with draw count)
+  Compare published gains against THIS range, not the per-task one —
+  papers report suite averages, and the per-task range is ~3x wider.
+
+-- can this protocol tell two policies apart? ----------------------
+  Same policy evaluated twice: how often do the two numbers differ by
+                              >=2 pp    >=5 pp   >=10 pp
+  one task (task 0)              91%       64%       29%
+  the suite mean                 48%        7%        0%
+
+  Smallest true gap detectable at 80% power, alpha=0.05:
+    per task      24.0 pp
+    suite mean     7.5 pp
+  Published improvements smaller than the suite-mean figure are not
+  distinguishable from noise under this protocol.
+
+-- where the variance lives ----------------------------------------
+ task    mean   scene_var   policy_var   scene share
+    0   36.2%      0.0485       0.1824        21.0%
+    1   59.8%      0.0586       0.1818        24.4%
+    2   61.0%      0.0294       0.2085        12.3%
+    3   70.8%      0.0086       0.1981         4.2%
+    4   10.0%      0.0067       0.0833         7.5%
+    5   70.0%      0.0808       0.1292        38.5%
+    6   43.2%      0.0417       0.2036        17.0%
+    7   30.4%      0.0403       0.1713        19.0%
+    8   35.2%      0.0209       0.2072         9.2%
+    9   47.2%      0.0375       0.2117        15.0%
+
+  On average 17% of episode-outcome variance is which initial state you
+  got; the other 83% is the policy's own stochasticity at a fixed state.
+  -> Stochastic regime. The protocol is not reproducible: rerunning it
+     unchanged gives a different number. Extra rollouts per state buy
+     more precision than extra states would.
+
+wrote summary.txt, 2 tables and 5 figures to /run/host/home/bkr/Projeler/smolvla_eval_study/generated/analysis/libero/10/
+Units are in the column names: _pct (0-100), _pp (a difference), _var (squared fraction).

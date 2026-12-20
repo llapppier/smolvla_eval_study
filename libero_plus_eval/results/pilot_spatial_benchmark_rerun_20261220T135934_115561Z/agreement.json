@@ -1,0 +1,17 @@
+{
+  "planned": 194,
+  "paired": 194,
+  "missing": 0,
+  "failed_attempts": 0,
+  "agreement_count": 194,
+  "agreement_pct": 100.0,
+  "both_success": 20,
+  "both_failure": 174,
+  "archived_only_success": 0,
+  "rerun_only_success": 0,
+  "header_differences": [
+    "env_lock_sha"
+  ],
+  "reference_sha256": "05e551518f871a7c08921e88d6bf6a99d554714f3da271bcb043a41efc154401",
+  "rerun_sha256": "db776cd4b13ce379aa836838ef085d4189f34dc34b92e4a5c0b304ccd769b658"
+}

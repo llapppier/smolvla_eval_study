@@ -1,0 +1,195 @@
+suite,task,state,repeat,derived_seed,category,archived_success,archived_steps,rerun_success,rerun_steps,comparison
+libero_spatial,0,0,0,1033025677,Background Textures,1,88,1,88,both_success
+libero_spatial,0,0,1,3498992973,Background Textures,0,285,0,285,both_failure
+libero_spatial,25,0,0,3201330259,Background Textures,0,285,0,285,both_failure
+libero_spatial,25,0,1,2787622580,Background Textures,0,285,0,285,both_failure
+libero_spatial,50,0,0,1490220693,Background Textures,0,285,0,285,both_failure
+libero_spatial,50,0,1,3473820596,Background Textures,1,95,1,95,both_success
+libero_spatial,75,0,0,738468799,Background Textures,0,285,0,285,both_failure
+libero_spatial,75,0,1,3097399839,Background Textures,0,285,0,285,both_failure
+libero_spatial,100,0,0,3060677397,Background Textures,1,147,1,147,both_success
+libero_spatial,100,0,1,765547091,Background Textures,0,285,0,285,both_failure
+libero_spatial,125,0,0,4141871999,Background Textures,1,183,1,183,both_success
+libero_spatial,125,0,1,3359590568,Background Textures,0,285,0,285,both_failure
+libero_spatial,150,0,0,3571554697,Background Textures,0,285,0,285,both_failure
+libero_spatial,150,0,1,559748208,Background Textures,0,285,0,285,both_failure
+libero_spatial,175,0,0,3042112284,Background Textures,0,285,0,285,both_failure
+libero_spatial,175,0,1,407068512,Background Textures,0,285,0,285,both_failure
+libero_spatial,200,0,0,2409377408,Background Textures,0,285,0,285,both_failure
+libero_spatial,200,0,1,173007243,Background Textures,0,285,0,285,both_failure
+libero_spatial,225,0,0,19415104,Background Textures,0,285,0,285,both_failure
+libero_spatial,225,0,1,1271182119,Background Textures,0,285,0,285,both_failure
+libero_spatial,250,0,0,517427872,Background Textures,1,137,1,137,both_success
+libero_spatial,250,0,1,3760377267,Background Textures,1,132,1,132,both_success
+libero_spatial,275,0,0,3326423812,Robot Initial States,0,285,0,285,both_failure
+libero_spatial,275,0,1,257254934,Robot Initial States,0,285,0,285,both_failure
+libero_spatial,300,0,0,3708723045,Robot Initial States,0,285,0,285,both_failure
+libero_spatial,300,0,1,2278300337,Robot Initial States,0,285,0,285,both_failure
+libero_spatial,325,0,0,3887251942,Robot Initial States,0,285,0,285,both_failure
+libero_spatial,325,0,1,231033169,Robot Initial States,0,285,0,285,both_failure
+libero_spatial,350,0,0,976295144,Robot Initial States,0,285,0,285,both_failure
+libero_spatial,350,0,1,2262765672,Robot Initial States,0,285,0,285,both_failure
+libero_spatial,375,0,0,3202934117,Robot Initial States,0,285,0,285,both_failure
+libero_spatial,375,0,1,3034643534,Robot Initial States,0,285,0,285,both_failure
+libero_spatial,400,0,0,2040498839,Robot Initial States,0,285,0,285,both_failure
+libero_spatial,400,0,1,1634049205,Robot Initial States,0,285,0,285,both_failure
+libero_spatial,425,0,0,3757129391,Robot Initial States,0,285,0,285,both_failure
+libero_spatial,425,0,1,3682433955,Robot Initial States,0,285,0,285,both_failure
+libero_spatial,450,0,0,1235783553,Robot Initial States,0,285,0,285,both_failure
+libero_spatial,450,0,1,565603253,Robot Initial States,0,285,0,285,both_failure
+libero_spatial,475,0,0,2132323159,Robot Initial States,0,285,0,285,both_failure
+libero_spatial,475,0,1,3958994794,Robot Initial States,0,285,0,285,both_failure
+libero_spatial,500,0,0,4256145736,Robot Initial States,0,285,0,285,both_failure
+libero_spatial,500,0,1,1258696611,Robot Initial States,0,285,0,285,both_failure
+libero_spatial,525,0,0,302773028,Robot Initial States,0,285,0,285,both_failure
+libero_spatial,525,0,1,1494218189,Robot Initial States,0,285,0,285,both_failure
+libero_spatial,550,0,0,3170028649,Robot Initial States,0,285,0,285,both_failure
+libero_spatial,550,0,1,3444929166,Robot Initial States,0,285,0,285,both_failure
+libero_spatial,575,0,0,1631147345,Robot Initial States,0,285,0,285,both_failure
+libero_spatial,575,0,1,1878467026,Robot Initial States,0,285,0,285,both_failure
+libero_spatial,600,0,0,661488538,Robot Initial States,0,285,0,285,both_failure
+libero_spatial,600,0,1,3738873988,Robot Initial States,0,285,0,285,both_failure
+libero_spatial,625,0,0,1622973659,Camera Viewpoints,0,285,0,285,both_failure
+libero_spatial,625,0,1,4105411931,Camera Viewpoints,0,285,0,285,both_failure
+libero_spatial,650,0,0,1690398953,Camera Viewpoints,0,285,0,285,both_failure
+libero_spatial,650,0,1,2380823371,Camera Viewpoints,0,285,0,285,both_failure
+libero_spatial,675,0,0,391232450,Camera Viewpoints,0,285,0,285,both_failure
+libero_spatial,675,0,1,2641861935,Camera Viewpoints,0,285,0,285,both_failure
+libero_spatial,700,0,0,881706350,Camera Viewpoints,0,285,0,285,both_failure
+libero_spatial,700,0,1,1296991395,Camera Viewpoints,0,285,0,285,both_failure
+libero_spatial,725,0,0,3715222352,Camera Viewpoints,0,285,0,285,both_failure
+libero_spatial,725,0,1,3326820018,Camera Viewpoints,0,285,0,285,both_failure
+libero_spatial,750,0,0,2860394987,Camera Viewpoints,0,285,0,285,both_failure
+libero_spatial,750,0,1,4213381668,Camera Viewpoints,0,285,0,285,both_failure
+libero_spatial,775,0,0,2264645944,Camera Viewpoints,0,285,0,285,both_failure
+libero_spatial,775,0,1,2889873917,Camera Viewpoints,0,285,0,285,both_failure
+libero_spatial,800,0,0,2424595224,Camera Viewpoints,0,285,0,285,both_failure
+libero_spatial,800,0,1,3913234724,Camera Viewpoints,0,285,0,285,both_failure
+libero_spatial,825,0,0,223536680,Camera Viewpoints,0,285,0,285,both_failure
+libero_spatial,825,0,1,727450424,Camera Viewpoints,0,285,0,285,both_failure
+libero_spatial,850,0,0,1209389431,Camera Viewpoints,0,285,0,285,both_failure
+libero_spatial,850,0,1,2773303478,Camera Viewpoints,0,285,0,285,both_failure
+libero_spatial,875,0,0,732457130,Camera Viewpoints,0,285,0,285,both_failure
+libero_spatial,875,0,1,976258749,Camera Viewpoints,0,285,0,285,both_failure
+libero_spatial,900,0,0,3603494529,Camera Viewpoints,0,285,0,285,both_failure
+libero_spatial,900,0,1,891166392,Camera Viewpoints,0,285,0,285,both_failure
+libero_spatial,925,0,0,1028303042,Camera Viewpoints,0,285,0,285,both_failure
+libero_spatial,925,0,1,824956211,Camera Viewpoints,0,285,0,285,both_failure
+libero_spatial,950,0,0,1972179608,Camera Viewpoints,0,285,0,285,both_failure
+libero_spatial,950,0,1,2265840591,Camera Viewpoints,0,285,0,285,both_failure
+libero_spatial,975,0,0,3617918610,Camera Viewpoints,0,285,0,285,both_failure
+libero_spatial,975,0,1,2573789814,Camera Viewpoints,0,285,0,285,both_failure
+libero_spatial,1000,0,0,2702888787,Language Instructions,0,285,0,285,both_failure
+libero_spatial,1000,0,1,2081894506,Language Instructions,0,285,0,285,both_failure
+libero_spatial,1025,0,0,281944613,Language Instructions,0,285,0,285,both_failure
+libero_spatial,1025,0,1,285953731,Language Instructions,0,285,0,285,both_failure
+libero_spatial,1050,0,0,2631521759,Language Instructions,0,285,0,285,both_failure
+libero_spatial,1050,0,1,2485001043,Language Instructions,0,285,0,285,both_failure
+libero_spatial,1075,0,0,2043316562,Language Instructions,0,285,0,285,both_failure
+libero_spatial,1075,0,1,4145755397,Language Instructions,0,285,0,285,both_failure
+libero_spatial,1100,0,0,3127951954,Language Instructions,0,285,0,285,both_failure
+libero_spatial,1100,0,1,4256926486,Language Instructions,0,285,0,285,both_failure
+libero_spatial,1125,0,0,3609129090,Language Instructions,0,285,0,285,both_failure
+libero_spatial,1125,0,1,3353099120,Language Instructions,0,285,0,285,both_failure
+libero_spatial,1150,0,0,3822129194,Language Instructions,0,285,0,285,both_failure
+libero_spatial,1150,0,1,1641727965,Language Instructions,0,285,0,285,both_failure
+libero_spatial,1175,0,0,485188521,Language Instructions,0,285,0,285,both_failure
+libero_spatial,1175,0,1,822914976,Language Instructions,0,285,0,285,both_failure
+libero_spatial,1200,0,0,3212461949,Language Instructions,0,285,0,285,both_failure
+libero_spatial,1200,0,1,2868697929,Language Instructions,0,285,0,285,both_failure
+libero_spatial,1225,0,0,3541301991,Language Instructions,1,162,1,162,both_success
+libero_spatial,1225,0,1,1077289752,Language Instructions,1,131,1,131,both_success
+libero_spatial,1250,0,0,2545711694,Language Instructions,0,285,0,285,both_failure
+libero_spatial,1250,0,1,3264817265,Language Instructions,0,285,0,285,both_failure
+libero_spatial,1275,0,0,2810008625,Language Instructions,0,285,0,285,both_failure
+libero_spatial,1275,0,1,1908314158,Language Instructions,0,285,0,285,both_failure
+libero_spatial,1300,0,0,4242345476,Language Instructions,0,285,0,285,both_failure
+libero_spatial,1300,0,1,321075096,Language Instructions,0,285,0,285,both_failure
+libero_spatial,1325,0,0,1097479881,Language Instructions,0,285,0,285,both_failure
+libero_spatial,1325,0,1,1275491641,Language Instructions,0,285,0,285,both_failure
+libero_spatial,1350,0,0,1527573701,Language Instructions,1,122,1,122,both_success
+libero_spatial,1350,0,1,1624445669,Language Instructions,1,117,1,117,both_success
+libero_spatial,1375,0,0,3759009256,Sensor Noise,0,285,0,285,both_failure
+libero_spatial,1375,0,1,3976554847,Sensor Noise,0,285,0,285,both_failure
+libero_spatial,1400,0,0,958196693,Sensor Noise,0,285,0,285,both_failure
+libero_spatial,1400,0,1,1479873791,Sensor Noise,0,285,0,285,both_failure
+libero_spatial,1425,0,0,3722649933,Sensor Noise,0,285,0,285,both_failure
+libero_spatial,1425,0,1,3571434805,Sensor Noise,0,285,0,285,both_failure
+libero_spatial,1450,0,0,243739540,Sensor Noise,0,285,0,285,both_failure
+libero_spatial,1450,0,1,815276843,Sensor Noise,0,285,0,285,both_failure
+libero_spatial,1475,0,0,2218725072,Sensor Noise,0,285,0,285,both_failure
+libero_spatial,1475,0,1,580539595,Sensor Noise,0,285,0,285,both_failure
+libero_spatial,1500,0,0,2384582693,Sensor Noise,0,285,0,285,both_failure
+libero_spatial,1500,0,1,651204604,Sensor Noise,0,285,0,285,both_failure
+libero_spatial,1525,0,0,3531427574,Sensor Noise,0,285,0,285,both_failure
+libero_spatial,1525,0,1,1622164203,Sensor Noise,0,285,0,285,both_failure
+libero_spatial,1550,0,0,2338437534,Sensor Noise,0,285,0,285,both_failure
+libero_spatial,1550,0,1,1338714158,Sensor Noise,0,285,0,285,both_failure
+libero_spatial,1575,0,0,2844319435,Sensor Noise,0,285,0,285,both_failure
+libero_spatial,1575,0,1,1327679067,Sensor Noise,0,285,0,285,both_failure
+libero_spatial,1600,0,0,1279001886,Sensor Noise,0,285,0,285,both_failure
+libero_spatial,1600,0,1,4027071770,Sensor Noise,0,285,0,285,both_failure
+libero_spatial,1625,0,0,1693421404,Sensor Noise,0,285,0,285,both_failure
+libero_spatial,1625,0,1,753547567,Sensor Noise,0,285,0,285,both_failure
+libero_spatial,1650,0,0,1489821054,Sensor Noise,0,285,0,285,both_failure
+libero_spatial,1650,0,1,1745203199,Sensor Noise,0,285,0,285,both_failure
+libero_spatial,1675,0,0,1807714469,Sensor Noise,0,285,0,285,both_failure
+libero_spatial,1675,0,1,2420574659,Sensor Noise,0,285,0,285,both_failure
+libero_spatial,1700,0,0,396267297,Sensor Noise,0,285,0,285,both_failure
+libero_spatial,1700,0,1,1448697342,Sensor Noise,0,285,0,285,both_failure
+libero_spatial,1725,0,0,123768158,Objects Layout,0,285,0,285,both_failure
+libero_spatial,1725,0,1,4187520512,Objects Layout,0,285,0,285,both_failure
+libero_spatial,1750,0,0,4175850928,Objects Layout,0,285,0,285,both_failure
+libero_spatial,1750,0,1,918327447,Objects Layout,1,65,1,65,both_success
+libero_spatial,1775,0,0,3357823163,Objects Layout,0,285,0,285,both_failure
+libero_spatial,1775,0,1,242801204,Objects Layout,0,285,0,285,both_failure
+libero_spatial,1800,0,0,3323121260,Objects Layout,0,285,0,285,both_failure
+libero_spatial,1800,0,1,3754891083,Objects Layout,0,285,0,285,both_failure
+libero_spatial,1825,0,0,972335265,Objects Layout,0,285,0,285,both_failure
+libero_spatial,1825,0,1,4236044850,Objects Layout,0,285,0,285,both_failure
+libero_spatial,1850,0,0,3489471784,Objects Layout,0,285,0,285,both_failure
+libero_spatial,1850,0,1,2063252401,Objects Layout,0,285,0,285,both_failure
+libero_spatial,1875,0,0,2729696406,Objects Layout,0,285,0,285,both_failure
+libero_spatial,1875,0,1,3253198404,Objects Layout,0,285,0,285,both_failure
+libero_spatial,1900,0,0,3137034289,Objects Layout,0,285,0,285,both_failure
+libero_spatial,1900,0,1,287207740,Objects Layout,0,285,0,285,both_failure
+libero_spatial,1925,0,0,2573175715,Objects Layout,0,285,0,285,both_failure
+libero_spatial,1925,0,1,826497060,Objects Layout,0,285,0,285,both_failure
+libero_spatial,1950,0,0,1707114761,Objects Layout,0,285,0,285,both_failure
+libero_spatial,1950,0,1,3930286092,Objects Layout,0,285,0,285,both_failure
+libero_spatial,1975,0,0,1434973588,Objects Layout,0,285,0,285,both_failure
+libero_spatial,1975,0,1,3911578823,Objects Layout,0,285,0,285,both_failure
+libero_spatial,2000,0,0,532806822,Objects Layout,0,285,0,285,both_failure
+libero_spatial,2000,0,1,2874365884,Objects Layout,0,285,0,285,both_failure
+libero_spatial,2025,0,0,3073781336,Objects Layout,0,285,0,285,both_failure
+libero_spatial,2025,0,1,1206898208,Objects Layout,0,285,0,285,both_failure
+libero_spatial,2050,0,0,3483934204,Objects Layout,0,285,0,285,both_failure
+libero_spatial,2050,0,1,61252679,Objects Layout,0,285,0,285,both_failure
+libero_spatial,2075,0,0,662317984,Objects Layout,1,134,1,134,both_success
+libero_spatial,2075,0,1,2559340006,Objects Layout,0,285,0,285,both_failure
+libero_spatial,2100,0,0,4267147227,Objects Layout,1,112,1,112,both_success
+libero_spatial,2100,0,1,2091543854,Objects Layout,0,285,0,285,both_failure
+libero_spatial,2125,0,0,3393834792,Light Conditions,1,89,1,89,both_success
+libero_spatial,2125,0,1,3022171867,Light Conditions,0,285,0,285,both_failure
+libero_spatial,2150,0,0,561245034,Light Conditions,1,85,1,85,both_success
+libero_spatial,2150,0,1,3658674368,Light Conditions,0,285,0,285,both_failure
+libero_spatial,2175,0,0,3668076021,Light Conditions,0,285,0,285,both_failure
+libero_spatial,2175,0,1,3806518005,Light Conditions,0,285,0,285,both_failure
+libero_spatial,2200,0,0,4186024500,Light Conditions,0,285,0,285,both_failure
+libero_spatial,2200,0,1,1062265923,Light Conditions,1,100,1,100,both_success
+libero_spatial,2225,0,0,2950953887,Light Conditions,0,285,0,285,both_failure
+libero_spatial,2225,0,1,1955975413,Light Conditions,0,285,0,285,both_failure
+libero_spatial,2250,0,0,3396133853,Light Conditions,1,119,1,119,both_success
+libero_spatial,2250,0,1,2933515996,Light Conditions,0,285,0,285,both_failure
+libero_spatial,2275,0,0,2593202509,Light Conditions,1,112,1,112,both_success
+libero_spatial,2275,0,1,4058536498,Light Conditions,1,116,1,116,both_success
+libero_spatial,2300,0,0,2359987999,Light Conditions,0,285,0,285,both_failure
+libero_spatial,2300,0,1,3730502189,Light Conditions,0,285,0,285,both_failure
+libero_spatial,2325,0,0,230121772,Light Conditions,0,285,0,285,both_failure
+libero_spatial,2325,0,1,1486095854,Light Conditions,0,285,0,285,both_failure
+libero_spatial,2350,0,0,2324164496,Light Conditions,0,285,0,285,both_failure
+libero_spatial,2350,0,1,247217593,Light Conditions,0,285,0,285,both_failure
+libero_spatial,2375,0,0,147485810,Light Conditions,0,285,0,285,both_failure
+libero_spatial,2375,0,1,1073721258,Light Conditions,1,117,1,117,both_success
+libero_spatial,2400,0,0,772110025,Light Conditions,0,285,0,285,both_failure
+libero_spatial,2400,0,1,911464956,Light Conditions,0,285,0,285,both_failure

@@ -1,0 +1,28 @@
+runner: evalrun_plus.py
+run_set: pilot_spatial_benchmark_rerun_20261220T135934_115561Z
+output: new_runs
+env_lock: ENV.lock
+policy:
+  path: HuggingFaceVLA/smolvla_libero
+  device: cuda
+  rename_map: {}
+  overrides:
+    n_action_steps: 10
+    num_steps: 10
+suite: libero_spatial
+tasks:
+  range:
+  - 0
+  - 2402
+  stride: 25
+repeats: 2
+instruction: benchmark
+max_steps: 285
+render:
+  height: 256
+  width: 256
+determinism:
+  tf32: false
+  cudnn_benchmark: false
+  sdpa_backend: math
+debug_first_batch: true

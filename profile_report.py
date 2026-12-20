@@ -46,25 +46,29 @@ def generate(folder, out):
               r"\par\smallskip {\footnotesize Mean, median and P95 in ms per refill. "
               r"Peak PyTorch allocated and reserved memory in MiB.}"]
     (target/"table_profile.tex").write_text("\n".join(lines)+"\n")
-    fig, axes = plt.subplots(3,1,figsize=(7.1,7.3),sharex=True,layout="constrained")
+    # One synchronized refill plus m-1 cached selections, averaged over m actions.
     x = table.n_action_steps
-    for ax, title, unit, columns in zip(axes,
-        ["Chunk generation","Amortized policy latency","Peak PyTorch GPU memory"],
-        ["ms/chunk","ms/action","MiB"],
-        [[("mean_chunk_ms","Mean"),("p95_chunk_ms","95th percentile")],
-         [("mean_ms_per_action","Cycle time divided by m")],
-         [("peak_allocated_MiB","Allocated"),("peak_reserved_MiB","Reserved")]]):
-        for (col,label),color,style in zip(columns,["#205781","#b44816"],["o-","s--"]):
-            ax.plot(x,table[col],style,ms=4,lw=1.5,label=label,color=color)
-        ax.set_title(title,loc="left",size=11,weight="bold")
-        ax.set_ylabel(unit)
-        ax.set_ylim(bottom=0)
-        ax.spines[["top","right"]].set_visible(False)
-        ax.grid(axis="y",alpha=.22)
-        if len(columns)>1:
-            ax.legend(loc="lower right",frameon=False,fontsize=8,ncol=2)
-    axes[-1].set_xticks(x if len(x)<=15 else x.iloc[::4])
-    axes[-1].set_xlabel("Actions returned per chunk (m)")
-    fig.savefig(target/"profile.pdf")
+    y = table.mean_ms_per_action
+    fig, ax = plt.subplots(figsize=(6.7, 3.25), layout="constrained")
+    ax.plot(x, y, color="#205781", linewidth=1.7, marker="o",
+            markersize=5.4, markeredgecolor="white", markeredgewidth=0.8)
+    ax.set_title("Mean policy inference time per action", fontsize=12, pad=10)
+    ax.set_ylabel("Time (ms/action)")
+    ax.set_xlabel(r"Actions per chunk before replanning ($m$)")
+    ax.set_xticks(x if len(x) <= 15 else sorted(set(x.iloc[::4]) | {x.iloc[-1]}))
+    ax.set_ylim(0, 1.15 * y.max())
+    ax.margins(x=0.04)
+    ax.set_axisbelow(True)
+    ax.grid(axis="y", color="#d7dfe5", linewidth=0.7)
+    ax.spines[["top", "right"]].set_visible(False)
+    # Highlight the two study settings and the largest measured action count.
+    for m, value in zip(x, y):
+        if m in {1, 10, x.iloc[-1]}:
+            last = m == x.iloc[-1]
+            ax.annotate(f"{value:.2f}", (m, value),
+                        xytext=(-3 if last else 6, 7), textcoords="offset points",
+                        ha="right" if last else "left", fontsize=9, color="#143b59")
+    with plt.rc_context({"pdf.fonttype": 42}):
+        fig.savefig(target/"profile.pdf")
     plt.close(fig)
     print("Profile report:",target.resolve())

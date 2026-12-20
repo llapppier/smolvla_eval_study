@@ -1,0 +1,159 @@
+# ═══════════════════════════════════════════════════════════════════════════
+# evalrun.py configuration — every field explained.
+# Copy this per experiment; change only what the experiment varies.
+#     python evalrun.py eval_config.yaml
+# ═══════════════════════════════════════════════════════════════════════════
+
+
+# ── identity and output ────────────────────────────────────────────────────
+
+run_set: libero_spatial
+# A label for this run. Goes in the log header so you can tell runs apart
+# months later. Not used for seeding — see the note at the bottom.
+
+output: new_runs
+# Where episodes are appended. NEVER overwritten. Rerunning the same command
+# resumes: episodes already in this file are skipped. To start clean, change
+# the filename or delete the file — don't rely on the script to reset it.
+
+env_lock: ENV.lock
+# Path to your `pip freeze` output. Its sha256 goes in the header, so you can
+# answer "was all of this run with the same packages?" with a fact rather than
+# a memory. Missing file is fine; the field just records null.
+
+
+# ── policy ─────────────────────────────────────────────────────────────────
+
+policy:
+  path: HuggingFaceVLA/smolvla_libero
+  # HF repo id or a local checkpoint directory.
+
+  device: cuda
+
+  rename_map: {}
+  # Camera key renaming, if the checkpoint expects names the env doesn't use.
+  # Empty is correct for smolvla_libero. Example: {observation.images.image: top}
+
+  overrides:
+    # Any field on policy.config, set AFTER the checkpoint loads. Everything you
+    # put here is echoed in the log header, so the log proves what actually ran
+    # rather than what you meant to run. An unknown field name raises instead of
+    # being silently ignored.
+
+    n_action_steps: 10
+    # How many actions from each predicted chunk get executed before re-planning.
+    # THE parameter for this checkpoint: 10 vs 50 has produced a ~39-point swing
+    # on LIBERO suites. Never leave it to the checkpoint default, and never let
+    # it vary within a run — if it does, the run is two experiments averaged.
+    # Lower = more closed-loop and more reactive, but ~N times more inference.
+
+    num_steps: 10
+    # Flow-matching integration steps per inference. Fewer = faster, and at some
+    # point worse. Undocumented in most papers, which is what makes it worth a
+    # sweep of its own.
+
+    # Other fields worth pinning or at least reading in the header:
+    #   chunk_size                — actions predicted per inference (>= n_action_steps)
+    #   num_vlm_layers            — VLM depth. The released checkpoint ships 32;
+    #                               the paper describes 16 with layer-skipping.
+    #                               Whether setting this changes the forward pass
+    #                               or just the recorded config depends on the
+    #                               implementation — check before trusting it:
+    #     grep -n "num_vlm_layers\|self_attn_every_n_layers" \
+    #       $CONDA_PREFIX/lib/python3.12/site-packages/lerobot/policies/smolvla/modeling_smolvla.py
+    #   self_attn_every_n_layers  — the skip-connection / interleaving stride
+    #   use_cache                 — KV cache on the VLM prefix
+
+
+# ── what to run ────────────────────────────────────────────────────────────
+
+suite: libero_spatial
+# libero_spatial | libero_object | libero_goal | libero_10 | libero_90
+
+tasks: [0,1,2,3,4,5,6,7,8,9]
+# Task indices within the suite. 0-9 for most suites, 0-89 for libero_90.
+# Full suite: [0,1,2,3,4,5,6,7,8,9]
+
+states: [0, 50]
+# Half-open range of LIBERO's shipped initial states. [0, 1] = state 0 only;
+# [0, 50] = all fifty, which is the standard published protocol.
+# These are FIXED and shipped with the benchmark — this is your test set, and
+# it must not change between runs you intend to compare. Every comparison in
+# the study is paired on this list.
+
+repeats: 10
+# Rollouts per (task, state). Only meaningful because this policy is stochastic
+# — the flow-matching noise differs per repeat, so repeats measure policy
+# randomness while states measure scene difficulty. Two different things; keep
+# them separable in the analysis.
+#
+# Total episodes = len(tasks) x (states[1] - states[0]) x repeats
+
+max_steps: null
+# null = use the suite's own horizon (spatial/object 280, goal 300, libero_10
+# 520), plus a small margin. Set an integer only to deliberately shorten or
+# lengthen the horizon — that changes what counts as failure, so it is an
+# experimental variable, not a convenience.
+
+
+# ── rendering ──────────────────────────────────────────────────────────────
+
+render:
+  height: 256
+  width: 256
+  # Camera resolution the policy sees. Changing it changes the input
+  # distribution, so it is part of the instrument: pick once, keep it fixed
+  # across everything you intend to compare.
+
+
+# ── determinism ────────────────────────────────────────────────────────────
+# These pin the precision paths that otherwise vary silently by GPU
+# architecture. They are not noise reduction — different settings compute a
+# different function and can move the MEAN, not just the spread.
+#
+# NOTE: lerobot-eval sets tf32=true and cudnn_benchmark=true. With the settings
+# below your numbers will not match it bit-for-bit. That is a deliberate
+# choice; just don't switch mid-study.
+
+determinism:
+  tf32: false
+  # TF32 drops ~10 bits of matmul mantissa. On by default on Ampere and later.
+  # false = same arithmetic on any card. true = faster.
+
+  cudnn_benchmark: false
+  # true lets cuDNN time algorithms and pick per machine — fast, but the chosen
+  # algorithm becomes machine-dependent.
+
+  sdpa_backend: math
+  # Attention kernel: math | flash | mem_efficient | default.
+  # "math" is the slowest and the most reproducible. Switch to "default" once
+  # the study design is settled if inference time becomes the bottleneck —
+  # but then rerun every arm you intend to compare.
+
+
+# ── debugging ──────────────────────────────────────────────────────────────
+
+debug_first_batch: true
+# Prints the observation keys, the first seven state values, the task string,
+# and the pinned init_state_id on the very first episode of a run.
+# Worth leaving on: it is the check that catches a silently mis-wired pipeline,
+# which otherwise looks like a clean run at near-zero success.
+
+
+# ═══════════════════════════════════════════════════════════════════════════
+# Two things deliberately NOT in this file:
+#
+# seed — every episode's seed is computed as f(suite, task, state, repeat),
+#   never drawn. So repeats differ from each other, the whole run reproduces
+#   exactly, and two different configurations evaluated at the same
+#   (state, repeat) see the SAME flow noise as well as the same initial state.
+#   That makes every comparison paired on both sources of randomness, which is
+#   worth far more than the ability to reroll a run.
+#
+# batch size / n_envs — parallel envs would cut wall-clock several-fold, but
+#   torch's RNG is global, so N episodes running at once share one noise stream
+#   and per-episode seeding collapses to per-batch. It also needs a batched
+#   rollout loop that handles episodes finishing at different times. At ~5 s
+#   per episode a 5,000-episode pool is one overnight run, so the reproducibility
+#   is worth more than the hours. Revisit only if a run stops fitting in a night.
+# ═══════════════════════════════════════════════════════════════════════════

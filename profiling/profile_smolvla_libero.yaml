@@ -1,0 +1,17 @@
+# Run in the original LIBERO environment, one process on one GPU.
+policy:
+  path: HuggingFaceVLA/smolvla_libero
+  device: cuda
+  rename_map: {}
+  overrides:
+    num_steps: 10
+suite: libero_spatial
+task: 0
+state: 0
+render: {height: 256, width: 256}
+# H is checked against the loaded model. K is set above.
+expected_chunk_size: 50
+n_action_steps: [1,5,10,15,20,25,30,35,40,45,50]  # optional CLI override --nas 1 5 10 25 50
+warmup_chunks: 10
+measured_chunks: 100
+output: results/profile_smolvla_libero  # relative to working directory

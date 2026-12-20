@@ -1,0 +1,176 @@
+# ═══════════════════════════════════════════════════════════════════════════
+# evalrun_plus.py configuration — LIBERO-plus. Only the fields that differ
+# from the LIBERO config are re-explained; everything else is identical to
+# Study 1 ON PURPOSE, so the two can be paired.
+#     python shard.py eval_configs/liberoplus_spatial.yaml 4
+# ═══════════════════════════════════════════════════════════════════════════
+
+
+# ── identity and output ────────────────────────────────────────────────────
+
+runner: evalrun_plus.py
+# Which script shard.py launches. Absent = evalrun.py (vanilla LIBERO).
+
+run_set: liberoplus_spatial
+# A label for this run. Goes in the log header so you can tell runs apart
+# months later. Not used for seeding — see the note at the bottom.
+
+output: new_runs
+# Where episodes are appended. NEVER overwritten. Rerunning the same command
+# resumes: episodes already in this file are skipped. To start clean, change
+# the filename or delete the file — don't rely on the script to reset it.
+
+env_lock: ENV.lock
+# Path to your `pip freeze` output. Its sha256 goes in the header, so you can
+# answer "was all of this run with the same packages?" with a fact rather than
+# a memory. Missing file is fine; the field just records null.
+
+
+# ── policy ─────────────────────────────────────────────────────────────────
+
+policy:
+  path: HuggingFaceVLA/smolvla_libero
+  # HF repo id or a local checkpoint directory.
+
+  device: cuda
+
+  rename_map: {}
+  # Camera key renaming, if the checkpoint expects names the env doesn't use.
+  # Empty is correct for smolvla_libero. Example: {observation.images.image: top}
+
+  overrides:
+    # Any field on policy.config, set AFTER the checkpoint loads. Everything you
+    # put here is echoed in the log header, so the log proves what actually ran
+    # rather than what you meant to run. An unknown field name raises instead of
+    # being silently ignored.
+
+    n_action_steps: 10
+    # How many actions from each predicted chunk get executed before re-planning.
+    # THE parameter for this checkpoint: 10 vs 50 has produced a ~39-point swing
+    # on LIBERO suites. Never leave it to the checkpoint default, and never let
+    # it vary within a run — if it does, the run is two experiments averaged.
+    # Lower = more closed-loop and more reactive, but ~N times more inference.
+
+    num_steps: 10
+    # Flow-matching integration steps per inference. Fewer = faster, and at some
+    # point worse. Undocumented in most papers, which is what makes it worth a
+    # sweep of its own.
+
+    # Other fields worth pinning or at least reading in the header:
+    #   chunk_size                — actions predicted per inference (>= n_action_steps)
+    #   num_vlm_layers            — VLM depth. The released checkpoint ships 32;
+    #                               the paper describes 16 with layer-skipping.
+    #                               Whether setting this changes the forward pass
+    #                               or just the recorded config depends on the
+    #                               implementation — check before trusting it:
+    #     grep -n "num_vlm_layers\|self_attn_every_n_layers" \
+    #       $CONDA_PREFIX/lib/python3.12/site-packages/lerobot/policies/smolvla/modeling_smolvla.py
+    #   self_attn_every_n_layers  — the skip-connection / interleaving stride
+    #   use_cache                 — KV cache on the VLM prefix
+
+
+# ── what to run ────────────────────────────────────────────────────────────
+
+suite: libero_spatial
+# Variants per suite at LIBERO-plus 4976dc3:
+#   libero_spatial 2402 | libero_object 2518 | libero_goal 2591 | libero_10 2519
+
+tasks: {range: [0, 2402], stride: 1}
+# Variant indices. Half-open range; stride k runs every k-th variant — a
+# pilot at stride 25 is ~100 variants covering every category and base task.
+# An explicit list also works: [0, 17, 350].
+#
+# No `states` field: every LIBERO-plus variant is defined at initial state 0,
+# and the official protocol is ONE rollout per variant.
+
+repeats: 3
+# Rollouts per variant. 1 is the published protocol, but gives no way to
+# separate variant difficulty from flow noise. 2 is the minimum for the
+# variance split and the protocol band (analyze_plus.py stays unbiased at 2).
+#
+# Total episodes = number of variants x repeats. Full benchmark at 2 repeats
+# is ~20,000 episodes — Study 1's size, but perturbed episodes fail more and
+# failures run to the horizon, so time a pilot before committing.
+
+instruction: benchmark
+# REQUIRED, no default. What prompt the policy receives.
+#   benchmark  task.language as shipped. For 8,493 of 10,030 variants it has
+#              the perturbation's filename appended ("... view 0 0 100 2 352
+#              initstate 0"). This is what lerobot-eval sends and what
+#              published LIBERO-plus numbers were produced with.
+#   clean      the base task's training instruction; language-perturbation
+#              variants still get their rewritten instruction.
+# Episodes under the two share seeds, so analyze_plus.py --paired measures the
+# effect of this one choice exactly.
+
+max_steps: null
+# null = same horizon as Study 1 (spatial/object 280, goal 300, libero_10
+# 520), plus a small margin. Keep it null to stay paired with Study 1. Set an integer only to deliberately shorten or
+# lengthen the horizon — that changes what counts as failure, so it is an
+# experimental variable, not a convenience.
+
+
+# ── rendering ──────────────────────────────────────────────────────────────
+
+render:
+  height: 256
+  width: 256
+  # Camera resolution the policy sees. Changing it changes the input
+  # distribution, so it is part of the instrument: pick once, keep it fixed
+  # across everything you intend to compare.
+
+
+# ── determinism ────────────────────────────────────────────────────────────
+# These pin the precision paths that otherwise vary silently by GPU
+# architecture. They are not noise reduction — different settings compute a
+# different function and can move the MEAN, not just the spread.
+#
+# Keep these identical to Study 1 — the drop against unperturbed LIBERO is
+# only a robustness number if nothing else changed.
+#
+# NOTE: lerobot-eval sets tf32=true and cudnn_benchmark=true. With the settings
+# below your numbers will not match it bit-for-bit. That is a deliberate
+# choice; just don't switch mid-study.
+
+determinism:
+  tf32: false
+  # TF32 drops ~10 bits of matmul mantissa. On by default on Ampere and later.
+  # false = same arithmetic on any card. true = faster.
+
+  cudnn_benchmark: false
+  # true lets cuDNN time algorithms and pick per machine — fast, but the chosen
+  # algorithm becomes machine-dependent.
+
+  sdpa_backend: math
+  # Attention kernel: math | flash | mem_efficient | default.
+  # "math" is the slowest and the most reproducible. Switch to "default" once
+  # the study design is settled if inference time becomes the bottleneck —
+  # but then rerun every arm you intend to compare.
+
+
+# ── debugging ──────────────────────────────────────────────────────────────
+
+debug_first_batch: true
+# Prints the observation keys, the first seven state values, the task string,
+# and the pinned init_state_id on the very first episode of a run.
+# Worth leaving on: it is the check that catches a silently mis-wired pipeline,
+# which otherwise looks like a clean run at near-zero success.
+
+
+# ═══════════════════════════════════════════════════════════════════════════
+# Two things deliberately NOT in this file:
+#
+# seed — every episode's seed is computed as f(suite, variant, repeat),
+#   never drawn. So repeats differ from each other, the whole run reproduces
+#   exactly, and two different configurations evaluated at the same
+#   (state, repeat) see the SAME flow noise as well as the same initial state.
+#   That makes every comparison paired on both sources of randomness, which is
+#   worth far more than the ability to reroll a run.
+#
+# batch size / n_envs — parallel envs would cut wall-clock several-fold, but
+#   torch's RNG is global, so N episodes running at once share one noise stream
+#   and per-episode seeding collapses to per-batch. It also needs a batched
+#   rollout loop that handles episodes finishing at different times. At ~5 s
+#   per episode a 5,000-episode pool is one overnight run, so the reproducibility
+#   is worth more than the hours. Revisit only if a run stops fitting in a night.
+# ═══════════════════════════════════════════════════════════════════════════

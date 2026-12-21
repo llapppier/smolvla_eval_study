@@ -1,6 +1,6 @@
 # SmolVLA on LIBERO and LIBERO-Plus
 
-## Abstract
+## Study overview
 
 We evaluated the released SmolVLA vision-language-action model on simulated robot manipulation tasks without retraining. We asked how much success rates vary across runs and how sensitive the model is to instruction wording. On LIBERO, SmolVLA succeeded in 69.5% of 20,000 episodes. On LIBERO-Plus, the task loader appended perturbation parameters to 8,493 of 10,030 instructions. Removing those parameters while preserving the benchmark’s language rewrites raised overall success from 5.3% to 34.0% across three rollouts per variant with matched seeds.
 
